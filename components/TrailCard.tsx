@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Trail } from "@/lib/trails";
 
 export default function TrailCard({ trail }: { trail: Trail }) {
@@ -6,7 +7,12 @@ export default function TrailCard({ trail }: { trail: Trail }) {
     <div className="card">
       <div className="photo">
         {/* TODO (Task 3a): replace this <img> with the Image component from next/image. Use fill and sizes "(max-width: 600px) 100vw, 33vw". */}
-        <img src={trail.photo} alt={trail.name} />
+        <Image 
+          src={trail.photo} 
+          alt={trail.name} 
+          fill
+          sizes="(max-width: 600px) 100vw, 33vw"
+        />
       </div>
       <div className="card-body">
         <h3>{trail.name}</h3>
